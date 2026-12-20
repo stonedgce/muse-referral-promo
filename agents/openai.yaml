@@ -1,0 +1,7 @@
+interface:
+  display_name: "Muse推码"
+  short_description: "向 Muse 公开互助池投递 6 位邀请码并巡检状态"
+  default_prompt: "使用 $muse-referral-promo 帮我推码"
+
+policy:
+  allow_implicit_invocation: true

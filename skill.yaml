@@ -1,0 +1,5 @@
+name: "muse-referral-promo"
+title: "Muse 邀请码公开池投递"
+description: "Submit the user's Muse invite code to public mutual-aid pools and report per-site status."
+category: "Work and knowledge"
+include_in_prompt: false
