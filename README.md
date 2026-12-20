@@ -1,8 +1,26 @@
 # Muse Referral Promo Skill
 
+An unofficial Agent Skill + Python CLI toolkit for submitting your 6-character Meta Muse invite code to public mutual-aid pools, bumping listings on a 24-hour cooldown, and checking pool status.
+
+> Not affiliated with Meta or Muse. Use only your own invite code or a code you are authorized to share. Pools only list codes and cannot guarantee a redemption; a new user must redeem within 48 hours for both sides to receive the reward.
+
 一个面向 AI Agent 的 **Meta Muse 邀请码公开互助池投递技能**：给一个 6 位邀请码，自动完成公开池提交、顶榜、巡检，并把结果整理成可核对的状态。
 
-> 非 Meta / Muse 官方项目，与 Meta、Muse 无关联。仅用于提交**你自己**的邀请码或已获授权的邀请码。互助池只展示邀请码，不保证有人领取；注册后在 48 小时内由新用户手动兑换，双方才各得奖励。
+## English Overview
+
+- `scripts/check_and_bump.py`: bumps the s0u7a board (handles the 24-hour cooldown), checks whether your code is listed, submits/checks museaicode.app, and checks public pages.
+- `scripts/blast_pools.py`: submits your code to 9 public pools in parallel and prints one JSON result per pool.
+- `SKILL.md`: ready-to-install Agent Skill workflow, including manual pools, Cloudflare Turnstile notes, reporting template, and safety boundaries.
+
+Quick start:
+
+```bash
+export MUSE_INVITE_CODE=ABCDEF
+python3 scripts/check_and_bump.py --code ABCDEF
+python3 scripts/blast_pools.py --code ABCDEF
+```
+
+3StoneZhang uses a Supabase public anon key interface. The key is intentionally not bundled; set `MUSE_SUPABASE_ANON_KEY` to enable that pool, or leave it unset to skip it.
 
 ## 为什么做这个项目
 
