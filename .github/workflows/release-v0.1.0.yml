@@ -1,0 +1,36 @@
+name: Publish v0.1.0 release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-v0.1.0.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create v0.1.0 release if missing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view v0.1.0 >/dev/null 2>&1; then
+            echo "Release v0.1.0 already exists"
+            exit 0
+          fi
+          gh release create v0.1.0 \
+            --target "${{ github.sha }}" \
+            --title "v0.1.0" \
+            --notes "Initial public release of Muse Referral Promo Skill.
+
+Includes:
+- Agent Skill workflow in SKILL.md
+- check_and_bump.py for s0u7a bump/check and public page checks
+- blast_pools.py for submitting to 9 public Muse pools
+- Chinese README with English overview and quick start
+
+Unofficial project; not affiliated with Meta or Muse."
