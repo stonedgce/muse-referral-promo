@@ -25,12 +25,4 @@ jobs:
           gh release create v0.1.0 \
             --target "${{ github.sha }}" \
             --title "v0.1.0" \
-            --notes "Initial public release of Muse Referral Promo Skill.
-
-Includes:
-- Agent Skill workflow in SKILL.md
-- check_and_bump.py for s0u7a bump/check and public page checks
-- blast_pools.py for submitting to 9 public Muse pools
-- Chinese README with English overview and quick start
-
-Unofficial project; not affiliated with Meta or Muse."
+            --notes "Initial public release: Agent Skill workflow, check_and_bump.py, blast_pools.py, Chinese README with English overview and quick start. Unofficial project; not affiliated with Meta or Muse."
